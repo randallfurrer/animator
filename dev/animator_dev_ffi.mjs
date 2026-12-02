@@ -71,7 +71,11 @@ function publish() {
   if (!page.includes(built)) {
     console.error(`index.html no longer imports ${built}, so update it in public/index.html.`);
   }
-  writeFileSync("public/index.html", page.replace(built, "./app.mjs"));
+  // Cache-bust so GitHub Pages / browsers pick up new bundles.
+  writeFileSync(
+    "public/index.html",
+    page.replace(built, `./app.mjs?v=${Date.now()}`),
+  );
   copyFileSync("animator.css", "public/animator.css");
   console.log("Wrote index.html, animator.css, and app.mjs to the public folder.");
 }
