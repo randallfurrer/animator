@@ -17,6 +17,10 @@ pub type Shape {
   Line(start: Point, end: Point)
   Circle(center: Point, radius: Float)
   Triangle(a: Point, b: Point, c: Point)
+  // Connects many points in order into one open multi-segment stroke
+  // (like several Lines chained together). Used for freeform outlines
+  // when Triangle/Line aren't enough — e.g. Miata body/grille/tires,
+  // party-popper streamers, Riftcrown octagons, star outlines.
   Polyline(points: List(Point))
   // Angles are degrees; 0 is rightward and positive angles go clockwise
   // (matching the canvas's y-down coordinates).
@@ -24,6 +28,9 @@ pub type Shape {
   ColorLine(start: Point, end: Point, color: String)
   ColorCircle(center: Point, radius: Float, color: String)
   ColorTriangle(a: Point, b: Point, c: Point, color: String)
+  // Same as Polyline, but with an explicit palette stroke color.
+  // Used heavily in emoji composers: Miata windshield/body, cry tears,
+  // party popper, Riftcrown, starry/starred outlines.
   ColorPolyline(points: List(Point), color: String)
   ColorArc(
     center: Point,
