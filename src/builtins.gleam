@@ -90,6 +90,32 @@ fn emoji_builtins() -> List(#(String, Value)) {
         _ -> expects("emoji.party_popper", "three ints: cx, cy, size")
       }
     }),
+    builtin("emoji.miata", 4, fn(args) {
+      case args {
+        [VInt(cx), VInt(cy), VInt(size), VInt(popup)] ->
+          Ok(emoji.miata(cx, cy, size, popup))
+        _ -> expects("emoji.miata", "four ints: cx, cy, size, popup")
+      }
+    }),
+    builtin("emoji.riftcrown", 4, fn(args) {
+      case args {
+        [VInt(cx), VInt(cy), VInt(size), VInt(twist)] ->
+          Ok(emoji.riftcrown(cx, cy, size, twist))
+        _ -> expects("emoji.riftcrown", "four ints: cx, cy, size, twist")
+      }
+    }),
+    builtin("emoji.starry", 3, fn(args) {
+      case args {
+        [VInt(cx), VInt(cy), VInt(size)] -> Ok(emoji.starry(cx, cy, size))
+        _ -> expects("emoji.starry", "three ints: cx, cy, size")
+      }
+    }),
+    builtin("emoji.starred", 3, fn(args) {
+      case args {
+        [VInt(cx), VInt(cy), VInt(size)] -> Ok(emoji.starred(cx, cy, size))
+        _ -> expects("emoji.starred", "three ints: cx, cy, size")
+      }
+    }),
   ]
 }
 

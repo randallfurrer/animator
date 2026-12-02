@@ -121,4 +121,36 @@ fn branch(p: Point, d: Point, level: Int, depth: Int) -> List(Path) {
 }
 ",
   ),
+  #(
+    "miata",
+    "fn draw(shape_slider: Int) -> List(Path) {
+  // shape_slider pops the headlights up (0 = down, 100 = fully up)
+  emoji.miata(0, 40, 180, shape_slider)
+}
+",
+  ),
+  #(
+    "riftcrown",
+    "fn draw(shape_slider: Int) -> List(Path) {
+  // The Riftcrown: nested war-sigil geometry. Slider flares the twist.
+  emoji.riftcrown(0, 0, 200, shape_slider)
+}
+",
+  ),
+  #(
+    "starry",
+    "fn draw(shape_slider: Int) -> List(Path) {
+  // Stars inside stars inside stars...
+  emoji.starry(0, 0, 160 + shape_slider)
+}
+",
+  ),
+  #(
+    "starred",
+    "fn draw(shape_slider: Int) -> List(Path) {
+  // A big star made by connecting lots of little stars
+  emoji.starred(0, 0, 180 + shape_slider / 2)
+}
+",
+  ),
 ]

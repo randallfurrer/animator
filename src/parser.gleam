@@ -304,6 +304,9 @@ fn convert_expr(expr: glance.Expression, at: Liner) -> Result(Expr, String) {
         True -> Ok(evaluator.FieldAccess(evaluator.Var("list"), label))
         False -> Ok(evaluator.Var("list." <> label))
       }
+    // Same for emoji.* composers from the extension (emoji.happy, etc.).
+    glance.FieldAccess(_, glance.Variable(_, "emoji"), label) ->
+      Ok(evaluator.Var("emoji." <> label))
     glance.FieldAccess(_, container, label) -> {
       use c <- result.try(convert_expr(container, at))
       Ok(evaluator.FieldAccess(c, label))

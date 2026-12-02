@@ -111,6 +111,22 @@ fn functions() -> List(RefEntry) {
       "emoji.party_popper(cx, cy, size) -> List(Path)",
       "party popper with streamers and confetti",
     ),
+    RefEntry(
+      "emoji.miata(cx, cy, size, popup) -> List(Path)",
+      "NA Miata front face; popup 0–100 raises both headlights",
+    ),
+    RefEntry(
+      "emoji.riftcrown(cx, cy, size, twist) -> List(Path)",
+      "nested star/hexagram war-sigil; twist flares the geometry",
+    ),
+    RefEntry(
+      "emoji.starry(cx, cy, size) -> List(Path)",
+      "many nested five-point stars, one inside the next",
+    ),
+    RefEntry(
+      "emoji.starred(cx, cy, size) -> List(Path)",
+      "a big star built from smaller stars along its edges",
+    ),
   ]
 }
 
