@@ -326,7 +326,7 @@ pub fn miata(cx: Int, cy: Int, size: Int, popup: Int) -> Value {
     ),
     // Hood center crease
     path(color_line(cx, hood_y - s / 5, cx, bumper_top, 2), 8, 16, 3),
-    // Windshield sized to the car width
+    // Smaller blue glass, then a slightly bigger red body-colored outline on top.
     path(
       color_polyline(
         [
@@ -339,8 +339,23 @@ pub fn miata(cx: Int, cy: Int, size: Int, popup: Int) -> Value {
         1,
       ),
       10,
-      22,
+      20,
       4,
+    ),
+    path(
+      color_polyline(
+        [
+          #(cx - half + s / 12 - s / 22, hood_y - s / 6 + s / 30),
+          #(cx - s * 42 / 100 - s / 22, hood_y - s * 52 / 100 - s / 22),
+          #(cx + s * 42 / 100 + s / 22, hood_y - s * 52 / 100 - s / 22),
+          #(cx + half - s / 12 + s / 22, hood_y - s / 6 + s / 30),
+          #(cx - half + s / 12 - s / 22, hood_y - s / 6 + s / 30),
+        ],
+        2,
+      ),
+      14,
+      24,
+      5,
     ),
     // Wide smiling mouth / lower intake (longer grille)
     path(
