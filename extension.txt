@@ -1,0 +1,33 @@
+Emoji Studio: colored geometry + four animated emoji drawings
+==============================================================
+
+This extension turns the animator into a small "emoji studio." Instead of only
+straight Line shapes in a single app-chosen color, draw code can build faces and
+icons from a richer shape language, pick colors explicitly, and call built-in
+emoji composers that return ready-made Path lists.
+
+New Shape variants (Point, Line, and Path themselves are unchanged):
+- Circle(center, radius) — outlined circle approximated for the canvas
+- ColorLine(start, end, color) — a line stroked in a palette color
+- ColorCircle(center, radius, color) — a colored circle outline
+- Triangle(a, b, c) — a closed three-point outline
+- ColorTriangle(a, b, c, color) — a colored triangle outline
+- Polyline(points) — an open multi-segment stroke
+- ColorPolyline(points, color) — a colored polyline
+- Arc(center, radius, start_angle, end_angle) — a circular arc (degrees)
+- ColorArc(center, radius, start_angle, end_angle, color) — a colored arc
+
+Color arguments are Int palette codes (for example 0 yellow, 1 sky, 2 red,
+3 green, 4 brown, 5 pink, 6 purple, 7 orange, 8 white, 9 cyan). The app no
+longer has to invent every stroke color; drawings choose them.
+
+Built-in emoji composers (each takes center x/y and a size, and may use
+shape_slider from the caller's draw function for expression or sparkle):
+- emoji.happy(cx, cy, size) — classic yellow happy face (eyes + smile arc)
+- emoji.cry(cx, cy, size) — sad/cry face with tears
+- emoji.christmas_tree(cx, cy, size) — layered green tree, trunk, ornaments
+- emoji.party_popper(cx, cy, size) — party popper cone with burst streamers
+
+Four selectable library drawings — happy_face, cry_face, christmas_tree, and
+party_popper — call these composers and let the shape slider tweak scale or
+mood. Existing Line-based drawings keep working; Gleam tests still compile.
